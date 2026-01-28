@@ -208,7 +208,7 @@ export class Dashboard implements OnInit, OnDestroy {
 
     window.onSpotifyWebPlaybackSDKReady = () => {
       this.player = new window.Spotify.Player({
-        name: 'Gramola Web Player',
+        name: 'Gramolapp Web Player',
         getOAuthToken: (cb: any) => { cb(token); },
         volume: 0.5
       });

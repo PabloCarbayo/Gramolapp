@@ -12,7 +12,7 @@ import { BarSelectionComponent } from './features/auth/bar-selection/bar-selecti
 import { CustomerDashboardComponent } from './features/dashboard/customer-dashboard/customer-dashboard';
 
 /**
- * Configuración de rutas de la aplicación Gramola.
+ * Configuración de rutas de la aplicación Gramolapp.
  * Define la navegación entre componentes principales.
  * 
  * Rutas públicas:

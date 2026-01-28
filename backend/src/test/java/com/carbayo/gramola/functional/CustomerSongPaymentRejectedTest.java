@@ -65,7 +65,7 @@ public class CustomerSongPaymentRejectedTest {
     private static final String SEARCH_QUERY = "Creep Radiohead";
 
     // Configuración de base de datos MySQL (con timeout de 5 segundos)
-    private static final String DB_URL = "jdbc:mysql://127.0.0.1:3306/gramola?connectTimeout=5000&socketTimeout=5000";
+    private static final String DB_URL = "jdbc:mysql://127.0.0.1:3306/gramolapp?connectTimeout=5000&socketTimeout=5000";
     private static final String DB_USER = "root";
     private static final String DB_PASSWORD = "";
 
@@ -100,7 +100,7 @@ public class CustomerSongPaymentRejectedTest {
         } catch (SQLException e) {
             System.err.println("❌ ERROR: No se pudo conectar a MySQL. Asegúrate de que:");
             System.err.println("   1. MySQL está ejecutándose");
-            System.err.println("   2. La base de datos 'gramola' existe");
+            System.err.println("   2. La base de datos 'gramolapp' existe");
             System.err.println("   3. Las credenciales son correctas (root/sin contraseña)");
             throw e;
         }

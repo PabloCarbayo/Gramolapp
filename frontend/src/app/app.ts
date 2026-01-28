@@ -2,7 +2,7 @@ import { Component, signal } from '@angular/core';
 import { RouterOutlet } from "@angular/router";
 
 /**
- * Componente raíz de la aplicación Gramola.
+ * Componente raíz de la aplicación Gramolapp.
  * Actúa como contenedor principal para el enrutamiento de la aplicación.
  */
 @Component({

@@ -8,10 +8,10 @@
 		<version>3.4.2</version>
 		<relativePath/> </parent>
 	<groupId>com.carbayo</groupId>
-	<artifactId>gramola</artifactId>
+	<artifactId>gramolapp</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>gramola</name>
-	<description>Gramola project for Spring Boot</description>
+	<name>gramolapp</name>
+	<description>Gramolapp project for Spring Boot</description>
 	<url/>
 	<licenses>
 		<license/>
@@ -131,7 +131,7 @@
 				<artifactId>spring-boot-maven-plugin</artifactId>
 				<version>3.4.2</version>
 				<configuration>
-					<mainClass>com.carbayo.gramola.BackendApplication</mainClass>
+					<mainClass>com.carbayo.gramolapp.BackendApplication</mainClass>
 				</configuration>
 			</plugin>
 		</plugins>

@@ -2,9 +2,9 @@ services:
   # Base de datos MySQL
   mysql:
     image: mysql:8.0
-    container_name: gramola-mysql
+    container_name: gramolapp-mysql
     environment:
-      MYSQL_DATABASE: gramola
+      MYSQL_DATABASE: gramolapp
       MYSQL_ROOT_PASSWORD: ''
       MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
     ports:
@@ -22,12 +22,12 @@ services:
     build:
       context: ./backend
       dockerfile: dockerfile
-    container_name: gramola-backend
+    container_name: gramolapp-backend
     ports:
       - "8080:8080"
     environment:
       # Configuración de Base de Datos
-      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/gramola?createDatabaseIfNotExist=true&serverTimezone=UTC
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/gramolapp?createDatabaseIfNotExist=true&serverTimezone=UTC
       SPRING_DATASOURCE_USERNAME: root
       SPRING_DATASOURCE_PASSWORD: ''
       
@@ -53,7 +53,7 @@ services:
     build:
       context: ./frontend
       dockerfile: dockerfile
-    container_name: gramola-frontend
+    container_name: gramolapp-frontend
     ports:
       - "4200:4200"
     volumes:
@@ -68,7 +68,7 @@ services:
   # phpMyAdmin para gestión visual de la BD
   phpmyadmin:
     image: phpmyadmin/phpmyadmin
-    container_name: gramola-phpmyadmin
+    container_name: gramolapp-phpmyadmin
     ports:
       - "8081:80"
     environment:

@@ -1,4 +1,4 @@
-# 🎵 Gramola - Digital Jukebox Platform
+# 🎵 Gramolapp - Digital Jukebox Platform
 
 > **Plataforma web fullstack para gestión de gramolas virtuales en establecimientos**  
 > Arquitectura moderna con Spring Boot, Angular y servicios de pago en la nube  
@@ -26,7 +26,7 @@
 
 ## 1. Acerca del Proyecto
 
-**Gramola** es una plataforma web fullstack que moderniza el concepto de las gramolas tradicionales, permitiendo a bares y establecimientos ofrecer un sistema de jukebox digital donde los clientes pueden seleccionar y pagar por canciones que sonarán en el local.
+**Gramolapp** es una plataforma web fullstack que moderniza el concepto de las gramolas tradicionales, permitiendo a bares y establecimientos ofrecer un sistema de jukebox digital donde los clientes pueden seleccionar y pagar por canciones que sonarán en el local.
 
 ### Concepto
 
@@ -59,7 +59,7 @@ El proyecto implementa una arquitectura **cliente-servidor moderna** con separac
 ┌─────────────────────────────────────────────────────────────────┐
 │                         FRONTEND (Angular)                       │
 │  ┌─────────────────┐    ┌─────────────────────────────────────┐ │
-│  │ Gestión Cuentas │    │     Funcionalidades Gramola         │ │
+│  │ Gestión Cuentas │    │     Funcionalidades Gramolapp       │ │
 │  │  - Registro     │    │  - Búsqueda canciones               │ │
 │  │  - Login        │    │  - Cola de reproducción             │ │
 │  │  - Recuperar pw │    │  - Pago por canción                 │ │
@@ -133,9 +133,9 @@ El proyecto implementa una arquitectura **cliente-servidor moderna** con separac
 ## 4. Estructura del Proyecto
 
 ```
-Gramola/
+Gramolapp/
 ├── backend/
-│   ├── src/main/java/com/carbayo/gramola/
+│   ├── src/main/java/com/carbayo/gramolapp/
 │   │   ├── controller/          # REST Controllers
 │   │   │   ├── AuthController.java
 │   │   │   ├── PaymentController.java
@@ -598,7 +598,7 @@ npm test
 
 ### 10.3 Tests Funcionales E2E con Selenium (Java)
 
-Ubicación: `backend/src/test/java/com/carbayo/gramola/functional/`
+Ubicación: `backend/src/test/java/com/carbayo/gramolapp/functional/`
 
 **Tecnologías:**
 - JUnit 5
@@ -678,7 +678,7 @@ SELECT * FROM stripe_transaction WHERE type = 'SONG' AND confirmed = false;
 **Con Docker:**
 ```bash
 # Levantar servicios
-cd /path/to/Gramola
+cd /path/to/Gramolapp
 docker compose up -d mysql backend frontend
 
 # Esperar a que arranquen (15-20 segundos)
@@ -712,10 +712,10 @@ npm run e2e
 
 | Servicio | Puerto | Descripción |
 |----------|--------|-------------|
-| `gramola-mysql` | 3306 | Base de datos MySQL 8.0 |
-| `gramola-backend` | 8080 | API Spring Boot |
-| `gramola-frontend` | 4200 | Angular con hot-reload |
-| `gramola-phpmyadmin` | 8081 | Administrador visual BD |
+| `gramolapp-mysql` | 3306 | Base de datos MySQL 8.0 |
+| `gramolapp-backend` | 8080 | API Spring Boot |
+| `gramolapp-frontend` | 4200 | Angular con hot-reload |
+| `gramolapp-phpmyadmin` | 8081 | Administrador visual BD |
 
 ### 11.2 Variables de Entorno
 
@@ -774,8 +774,8 @@ Los propietarios de bares registran su firma digital al crear su cuenta, proporc
 
 **Componentes involucrados:**
 - [bar-register.ts](frontend/src/app/features/auth/bar-register/) - Captura de firma
-- [User.java](backend/src/main/java/com/carbayo/gramola/entity/User.java) - Persistencia
-- [AuthController.java](backend/src/main/java/com/carbayo/gramola/controller/AuthController.java) - API de autenticación
+- [User.java](backend/src/main/java/com/carbayo/gramolapp/entity/User.java) - Persistencia
+- [AuthController.java](backend/src/main/java/com/carbayo/gramolapp/controller/AuthController.java) - API de autenticación
 - [dashboard.html](frontend/src/app/features/dashboard/dashboard.html) - Visualización
 
 ### 12.2 YouTube como Fuente Musical Principal
@@ -882,8 +882,8 @@ volumes:
 
 1. **Clonar el repositorio**
 ```bash
-git clone https://github.com/tu-usuario/gramola.git
-cd gramola
+git clone https://github.com/tu-usuario/gramolapp.git
+cd gramolapp
 ```
 
 2. **Configurar variables de entorno**

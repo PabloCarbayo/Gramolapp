@@ -1,6 +1,6 @@
 spring:
   application:
-    name: gramola
+    name: gramolapp
   datasource:
     url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:lab_multimedia}?createDatabaseIfNotExist=true&serverTimezone=UTC
     username: ${DB_USER}
