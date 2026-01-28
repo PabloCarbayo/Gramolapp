@@ -1,0 +1,37 @@
+<div class="payment-container">
+  <h2>Finalizar Registro de Bar</h2>
+  
+  <div *ngIf="email; else errorTpl">
+    <p>Usuario: <strong>{{ email }}</strong></p>
+    
+    <div class="plan-selector" *ngIf="prices">
+      <h3>Selecciona tu plan:</h3>
+      <div class="radio-group">
+        <label>
+          <input type="radio" name="plan" value="MONTHLY" [(ngModel)]="selectedPlan">
+          Mensual ({{ prices.monthlySubscriptionPrice | currency:'EUR' }})
+        </label>
+        <label>
+          <input type="radio" name="plan" value="ANNUAL" [(ngModel)]="selectedPlan">
+          Anual ({{ prices.annualSubscriptionPrice | currency:'EUR' }})
+        </label>
+      </div>
+    </div>
+
+    <div class="stripe-box">
+      <label>Tarjeta de Crédito / Débito</label>
+      <div id="card-element" class="field"></div>
+      <div id="card-errors" role="alert" class="error"></div>
+    </div>
+
+    <button (click)="iniciarPago()" [disabled]="isProcessing || !prices.monthlySubscriptionPrice" class="btn-pay">
+      {{ isProcessing ? 'Procesando...' : 'Pagar Suscripción' }}
+    </button>
+
+    <div class="message" *ngIf="message">{{ message }}</div>
+  </div>
+
+  <ng-template #errorTpl>
+    <p class="error">No se ha encontrado información de validación válida.</p>
+  </ng-template>
+</div>

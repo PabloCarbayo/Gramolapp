@@ -1,0 +1,11 @@
+<div class="callback-container">
+  <div class="callback-card">
+    <div class="spinner" *ngIf="!message.includes('Error')"></div>
+    <h2>Conectando con Spotify</h2>
+    <p>{{ message }}</p>
+    
+    <div *ngIf="message.includes('Error')" class="actions">
+      <button routerLink="/dashboard" class="btn">Volver al Dashboard</button>
+    </div>
+  </div>
+</div>

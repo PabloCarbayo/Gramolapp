@@ -1,0 +1,57 @@
+/* ================================
+   App Component - Estilos Base
+   ================================ */
+
+/* Animación de entrada suave - optimizada */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Clase reutilizable para aplicar la animación */
+.animate-fade-in-up {
+  animation: fadeInUp 0.25s ease-out forwards;
+}
+
+/* Contenedor principal de la app */
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+/* Loader global */
+.app-loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--primary-500), var(--primary-700));
+  z-index: 9999;
+}
+
+.app-loader-spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid rgba(255, 255, 255, 0.2);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.app-loader-text {
+  margin-top: var(--spacing-4);
+  color: white;
+  font-weight: 500;
+  font-size: var(--font-size-lg);
+}

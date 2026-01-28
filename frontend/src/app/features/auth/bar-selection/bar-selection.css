@@ -1,0 +1,189 @@
+/* ================================
+   Bar Selection Component
+   Selección de bar moderna
+   Paleta: Deep Sea
+   ================================ */
+
+.bar-selection-container {
+  min-height: 100vh;
+  padding: var(--spacing-8);
+  background: 
+    radial-gradient(ellipse at top left, rgba(0, 168, 232, 0.08), transparent 50%),
+    radial-gradient(ellipse at bottom right, rgba(0, 52, 89, 0.08), transparent 50%),
+    linear-gradient(135deg, var(--gray-100) 0%, var(--gray-200) 100%);
+  text-align: center;
+}
+
+.bar-selection-container h1 {
+  font-size: var(--font-size-3xl);
+  font-weight: 800;
+  background: linear-gradient(135deg, #00a8e8, #007ea7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: var(--spacing-2);
+  /* Animación reducida */
+}
+
+.bar-selection-container h1::before {
+  content: '🍷 ';
+  -webkit-text-fill-color: initial;
+}
+
+/* ================================
+   Search Container
+   ================================ */
+
+.search-container {
+  max-width: 600px;
+  margin: 0 auto var(--spacing-10) auto;
+  /* Animación eliminada para mejor rendimiento */
+}
+
+.search-container input {
+  width: 100%;
+  padding: var(--spacing-5) var(--spacing-6);
+  font-size: var(--font-size-lg);
+  border-radius: var(--radius-full);
+  border: 2px solid var(--gray-200);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-lg);
+  transition: all var(--transition-base);
+}
+
+.search-container input::placeholder {
+  color: var(--gray-400);
+}
+
+.search-container input:hover {
+  border-color: var(--gray-300);
+}
+
+.search-container input:focus {
+  outline: none;
+  border-color: #007ea7;
+  box-shadow: var(--shadow-lg), 0 0 0 4px rgba(0, 126, 167, 0.15);
+}
+
+/* ================================
+   Bars Grid
+   ================================ */
+
+.bars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--spacing-6);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.bar-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: var(--spacing-8);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-lg);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  border: 2px solid transparent;
+  position: relative;
+  overflow: hidden;
+  /* Animaciones eliminadas para mejor rendimiento */
+}
+
+/* Animation delays eliminados para mejor rendimiento */
+
+.bar-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--primary-gradient);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition-base);
+}
+
+.bar-card:hover::before {
+  transform: scaleX(1);
+}
+
+.bar-card:hover {
+  /* transform eliminado para mejor rendimiento */
+  box-shadow: var(--shadow-2xl), 0 0 20px rgba(0, 168, 232, 0.3);
+  border-color: rgba(0, 126, 167, 0.3);
+}
+
+.bar-icon {
+  font-size: 4rem;
+  margin-bottom: var(--spacing-4);
+  display: inline-block;
+  /* Animación float eliminada para mejor rendimiento */
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+}
+
+.bar-card h3 {
+  color: var(--gray-800);
+  margin: 0 0 var(--spacing-2) 0;
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+}
+
+.bar-card p {
+  color: var(--gray-500);
+  margin: 0;
+  font-size: var(--font-size-sm);
+  word-break: break-word;
+}
+
+/* Empty state */
+.bars-grid:empty::after {
+  content: 'No se encontraron bares';
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: var(--spacing-16);
+  color: var(--gray-500);
+  font-size: var(--font-size-lg);
+}
+
+/* ================================
+   Responsive
+   ================================ */
+
+@media (max-width: 768px) {
+  .bar-selection-container {
+    padding: var(--spacing-4);
+  }
+
+  .bar-selection-container h1 {
+    font-size: var(--font-size-2xl);
+  }
+
+  .search-container input {
+    padding: var(--spacing-4);
+    font-size: var(--font-size-base);
+  }
+
+  .bars-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-4);
+  }
+
+  .bar-card {
+    padding: var(--spacing-6);
+  }
+
+  .bar-icon {
+    font-size: 3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .bar-selection-container h1 {
+    font-size: var(--font-size-xl);
+  }
+}

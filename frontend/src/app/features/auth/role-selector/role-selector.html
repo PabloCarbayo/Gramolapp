@@ -1,0 +1,23 @@
+<div class="role-container">
+  <div class="role-content">
+    <span class="role-logo">🎵</span>
+    <h1 class="role-title">Bienvenido a Gramola</h1>
+    <p class="role-subtitle">Elige cómo quieres usar la aplicación</p>
+    
+    <div class="role-options">
+      <!-- Opción Bar -->
+      <div class="role-card" (click)="selectBar()">
+        <img src="icons/media-player-music-player-svgrepo-com.svg" alt="Bar" class="role-icon-svg">
+        <h2>Soy un Bar</h2>
+        <p>Gestiona tu música y ofrece Gramola a tus clientes</p>
+      </div>
+
+      <!-- Opción Cliente -->
+      <div class="role-card" (click)="selectClient()">
+        <img src="icons/headset-music-player-svgrepo-com.svg" alt="Cliente" class="role-icon-svg">
+        <h2>Soy un Cliente</h2>
+        <p>Conéctate a la Gramola de un bar y pide tus canciones</p>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,83 @@
+services:
+  # Base de datos MySQL
+  mysql:
+    image: mysql:8.0
+    container_name: gramola-mysql
+    environment:
+      MYSQL_DATABASE: gramola
+      MYSQL_ROOT_PASSWORD: ''
+      MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Backend Spring Boot
+  backend:
+    build:
+      context: ./backend
+      dockerfile: dockerfile
+    container_name: gramola-backend
+    ports:
+      - "8080:8080"
+    environment:
+      # Configuración de Base de Datos
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/gramola?createDatabaseIfNotExist=true&serverTimezone=UTC
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: ''
+      
+      # Configuración de Correo (Sobrescribe application.yaml)
+      SPRING_MAIL_USERNAME: ${MAIL_USERNAME}
+      SPRING_MAIL_PASSWORD: ${MAIL_PASSWORD}
+      
+      # Claves de API y Secretos (Debes definirlas en un archivo .env)
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY}
+      JWT_SECRET: ${JWT_SECRET}
+      
+      # Otras variables si las usas en tu código
+      YOUTUBE_API_KEY: ${YOUTUBE_API_KEY}
+     ## SPOTIFY_CLIENT_ID: ${SPOTIFY_CLIENT_ID}
+     ## SPOTIFY_CLIENT_SECRET: ${SPOTIFY_CLIENT_SECRET}
+    depends_on:
+      mysql:
+        condition: service_healthy
+    restart: on-failure
+
+  # Frontend Angular
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: dockerfile
+    container_name: gramola-frontend
+    ports:
+      - "4200:4200"
+    volumes:
+      - ./frontend/src:/app/src
+      - ./frontend/angular.json:/app/angular.json
+      - ./frontend/tsconfig.json:/app/tsconfig.json
+    depends_on:
+      - backend
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+
+  # phpMyAdmin para gestión visual de la BD
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: gramola-phpmyadmin
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+      PMA_USER: root
+      PMA_PASSWORD: ''
+    depends_on:
+      - mysql
+
+volumes:
+  mysql_data:

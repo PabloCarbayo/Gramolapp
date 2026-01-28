@@ -1,0 +1,182 @@
+<div class="dashboard-container">
+  <header class="dashboard-header">
+    <div class="header-content">
+      <div class="logo">
+        <span class="logo-icon">🎵</span>
+        <h1>Gramola</h1>
+      </div>
+      <div class="header-info">
+        <!-- Firma del propietario -->
+        <div class="owner-signature" *ngIf="ownerSignature">
+          <span class="signature-label">Firmado por:</span>
+          <img [src]="ownerSignature" alt="Firma del propietario" class="signature-image" title="Firma del propietario">
+        </div>
+        <span class="status-badge" *ngIf="isConnected">En línea</span>
+        <button class="btn-logout" (click)="logout()" title="Cerrar sesión">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          <span class="logout-text">Salir</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="content-wrapper">
+    <!-- Estado desconectado -->
+    <div *ngIf="!isConnected" class="connect-section">
+      <h2>Conecta tu cuenta de Spotify</h2>
+      <p>Para gestionar la música de tu bar, necesitas conectar tu cuenta Premium de Spotify.</p>
+      <button class="btn-spotify" (click)="connectSpotify()">
+        Conectar con Spotify
+      </button>
+    </div>
+
+    <!-- Estado conectado -->
+    <div *ngIf="isConnected" class="player-section">
+      
+      <!-- Lista de Playlists -->
+      <div class="playlists-sidebar">
+        <h3>Tus Playlists</h3>
+        <ul class="playlist-list">
+          <li *ngFor="let playlist of playlists" (click)="playPlaylist(playlist)" class="playlist-item">
+            <img [src]="playlist.images[0]?.url" alt="Cover" class="playlist-cover">
+            <span>{{ playlist.name }}</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Reproductor -->
+      <div class="main-player">
+
+        <!-- Mensaje de error de cuota de YouTube -->
+        <div *ngIf="youtubeQuotaExceeded" class="quota-error">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <h3>Cuota de YouTube Superada</h3>
+          <p>Se ha alcanzado el límite diario de reproducciones de YouTube.</p>
+          <p class="quota-info">Por favor, inténtalo de nuevo mañana o usa Spotify Premium.</p>
+        </div>
+        
+        <!-- Reproductor de YouTube (Siempre presente en DOM, oculto visualmente si no está en modo YouTube) -->
+        <div [style.visibility]="isYouTubeMode ? 'visible' : 'hidden'" 
+             [style.position]="isYouTubeMode ? 'relative' : 'absolute'"
+             [style.width]="isYouTubeMode ? 'auto' : '0'"
+             [style.height]="isYouTubeMode ? 'auto' : '0'"
+             [style.overflow]="'hidden'"
+             class="youtube-container">
+          <div id="youtube-player"></div>
+        </div>
+
+        <div class="now-playing" *ngIf="currentTrack">
+          <div class="album-art-container">
+            <img [src]="currentTrack.album.images[0].url" alt="Album Art" class="album-art">
+            <div class="album-overlay" *ngIf="isYouTubeMode">
+              <span class="badge-yt">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+                YouTube
+              </span>
+            </div>
+          </div>
+          <div class="track-info">
+            <h2 class="track-title">{{ currentTrack.name }}</h2>
+            <p class="track-artist">{{ currentTrack.artists[0].name }}</p>
+            <p class="track-album" *ngIf="currentTrack.album">{{ currentTrack.album.name }}</p>
+          </div>
+        </div>
+
+        <div class="controls-section" *ngIf="currentTrack">
+          <div class="controls">
+            <button (click)="togglePlay()" class="control-btn play-btn" [title]="isPaused ? 'Reproducir' : 'Pausar'">
+              <img *ngIf="isPaused" src="icons/music-play-play-button-svgrepo-com.svg" alt="Play" class="control-icon-play">
+              <img *ngIf="!isPaused" src="icons/media-player-music-pause-svgrepo-com.svg" alt="Pause" class="control-icon-play">
+            </button>
+            <button (click)="nextTrack()" class="control-btn" title="Siguiente canción">
+              <img src="icons/music-next-next-button-svgrepo-com.svg" alt="Siguiente" class="control-icon">
+            </button>
+          </div>
+        </div>
+        
+        <div *ngIf="!currentTrack" class="empty-state">
+          <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9 9l6 3-6 3V9z"/>
+          </svg>
+          <h3>No hay reproducción activa</h3>
+          <p>Selecciona una playlist para comenzar</p>
+        </div>
+      </div>
+
+      <!-- Cola de Reproducción (Panel Lateral Derecho - Siempre visible) -->
+      <div class="queue-sidebar">
+        <div class="queue-header">
+          <h3><img src="icons/list-music-player-svgrepo-com.svg" alt="" class="header-icon-svg"> Cola de Reproducción</h3>
+          <span class="queue-info">{{ backendQueue.length }} canciones</span>
+        </div>
+        <div class="queue-list" *ngIf="backendQueue.length > 0">
+          <div *ngFor="let item of backendQueue; let i = index" 
+               class="queue-item" 
+               [class.playing]="item.status === 'PLAYING'"
+               [class.paid]="item.requestedBy === 'CLIENT'">
+            <div class="queue-item-content">
+              <span class="track-number">{{ i + 1 }}</span>
+              <img [src]="item.albumArt" alt="Cover" class="track-thumbnail">
+              <div class="track-details">
+                <span class="track-name">{{ item.title }}</span>
+                <span class="track-artist">{{ item.artist }}</span>
+              </div>
+              <div class="track-status">
+                <span *ngIf="item.status === 'PLAYING'" class="playing-indicator" title="Reproduciendo">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M3 9h4l5-5v16l-5-5H3V9zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
+                  </svg>
+                </span>
+                <span *ngIf="item.requestedBy === 'CLIENT'" class="badge paid" title="Solicitada por cliente">
+                  <img src="icons/favorite-like-love-svgrepo-com.svg" alt="Pagado" class="badge-icon-svg">
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="empty-queue" *ngIf="backendQueue.length === 0">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M9 18V5l12-2v13"/>
+            <circle cx="6" cy="18" r="3"/>
+            <circle cx="18" cy="16" r="3"/>
+          </svg>
+          <p>La cola está vacía</p>
+          <span>Las canciones solicitadas aparecerán aquí</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Modal de Confirmación de Cierre de Sesión -->
+  <div class="logout-modal-overlay" *ngIf="showLogoutModal" (click)="cancelLogout()">
+    <div class="logout-modal" (click)="$event.stopPropagation()">
+      <div class="logout-modal-icon">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+      </div>
+      <h3 class="logout-modal-title">¿Cerrar sesión?</h3>
+      <p class="logout-modal-message">
+        Se limpiará la cola de reproducción y se cerrará tu sesión actual.
+      </p>
+      <div class="logout-modal-actions">
+        <button class="btn-cancel" (click)="cancelLogout()">Cancelar</button>
+        <button class="btn-confirm" (click)="confirmLogout()">Cerrar sesión</button>
+      </div>
+    </div>
+  </div>
+</div>

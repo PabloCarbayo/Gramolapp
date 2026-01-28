@@ -1,0 +1,15 @@
+<div class="bar-selection-container">
+  <h1>Selecciona un Bar</h1>
+  
+  <div class="search-container">
+    <input type="text" [(ngModel)]="searchTerm" (input)="filterBars()" placeholder="Buscar bar...">
+  </div>
+
+  <div class="bars-grid">
+    <div *ngFor="let bar of filteredBars" class="bar-card" (click)="selectBar(bar)">
+      <div class="bar-icon">🍷</div>
+      <h3>{{ bar.barName }}</h3>
+      <p>{{ bar.email }}</p>
+    </div>
+  </div>
+</div>
